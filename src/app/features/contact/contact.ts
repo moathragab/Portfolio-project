@@ -29,7 +29,6 @@ export class ContactComponent {
       return;
     }
 
-    // يمكنك هنا ربط خدمة إرسال بريد مثل EmailJS أو Formspree أو API خاص بك
     console.log('Contact Payload:', this.contactForm.getRawValue());
     this.submitted.set(true);
     this.contactForm.reset();

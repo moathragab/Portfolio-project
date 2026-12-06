@@ -17,7 +17,7 @@ export interface StatItem {
 
 export interface SkillItem {
   name: string;
-  level: number; // من 0 إلى 100
+  level: number; 
 }
 
 export interface SkillGroup {

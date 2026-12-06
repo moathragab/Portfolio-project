@@ -100,7 +100,6 @@ export class StarfieldCanvasComponent implements AfterViewInit {
       ctx.fillStyle = 'rgba(99, 102, 241, 0.55)';
       ctx.fill();
 
-      // ربط النقاط القريبة من بعضها ومن مؤشر الماوس
       for (let j = i + 1; j < this.particles.length; j++) {
         const q = this.particles[j];
         const dist = Math.hypot(p.x - q.x, p.y - q.y);
