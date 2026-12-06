@@ -1,0 +1,39 @@
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-header" appScrollReveal>
+      <span class="eyebrow">قدراتي التقنية</span>
+      <h2>المهارات والخبرات العملية</h2>
+    </div>
+
+    <div class="skills-grid">
+      @for (group of data.skillGroups(); track group.title; let i = $index) {
+        <div class="glass-card skill-card" appScrollReveal [revealDelay]="i * 120">
+          <h3>{{ group.title }}</h3>
+          <div class="bars">
+            @for (skill of group.skills; track skill.name) {
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>{{ skill.name }}</span>
+                  <span>{{ skill.level }}%</span>
+                </div>
+                <div class="track">
+                  <div class="fill" [style.width.%]="skill.level"></div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="timeline" appScrollReveal [revealDelay]="200">
+      @for (exp of data.experiences(); track exp.period + exp.role) {
+        <div class="timeline-card glass-card">
+          <span class="period">{{ exp.period }}</span>
+          <h4>{{ exp.role }} — <small>{{ exp.company }}</small></h4>
+          <p>{{ exp.summary }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

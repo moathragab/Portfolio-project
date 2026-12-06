@@ -1,0 +1,25 @@
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="logo">{{ data.personalInfo().brandLogo }}</a>
+
+    <nav class="nav-links" [class.open]="menuOpen()">
+      @for (link of navLinks; track link.href) {
+        <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggleTheme()"
+        [attr.aria-label]="theme.isDark() ? 'التبديل للوضع الفاتح' : 'التبديل للوضع الداكن'">
+        {{ theme.isDark() ? '☀️' : '🌙' }}
+      </button>
+
+      <button type="button" class="icon-btn mobile-toggle" (click)="toggleMenu()" aria-label="القائمة">
+        {{ menuOpen() ? '✕' : '☰' }}
+      </button>
+    </div>
+  </div>
+</header>

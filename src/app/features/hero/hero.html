@@ -1,0 +1,54 @@
+<section id="hero" class="hero section">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="status-pill">
+        <span class="dot"></span>
+        {{ data.personalInfo().availabilityText }}
+      </span>
+
+      <h1>
+        مرحباً، أنا
+        <span class="gradient-name">{{ data.personalInfo().fullName }}</span>
+      </h1>
+
+      <p class="typing-line">
+        {{ typedRole() }}<span class="cursor">|</span>
+      </p>
+
+      <p class="bio">{{ data.personalInfo().bio }}</p>
+
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">استكشف أعمالي</a>
+        <a [href]="data.personalInfo().cvUrl" target="_blank" rel="noopener" class="btn btn-outline">
+          تحميل السيرة الذاتية
+        </a>
+      </div>
+
+      <div class="stats-row">
+        @for (stat of data.stats(); track stat.label) {
+          <div class="stat-box glass-card">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="avatar-frame" appTilt3d [maxTilt]="12">
+        @if (data.personalInfo().avatarUrl) {
+          <img
+            [src]="data.personalInfo().avatarUrl"
+            [alt]="data.personalInfo().fullName"
+            class="avatar-img" />
+        } @else {
+          <div class="avatar-placeholder">
+            <span class="placeholder-icon">📷</span>
+            <strong>مساحة صورتك الشخصية</strong>
+            <small>أضف رابطها في portfolio-data.service.ts</small>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
