@@ -1,0 +1,20 @@
+<app-starfield-canvas />
+
+<div class="ambient-glow glow-1" aria-hidden="true"></div>
+<div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+<app-navbar />
+
+<main class="main-content">
+  <app-hero />
+  <app-skills />
+  <app-projects />
+  <app-contact />
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© {{ currentYear }} {{ data.personalInfo().fullName }} — جميع الحقوق محفوظة.</p>
+    <span class="badge">مبني بـ Angular Signals</span>
+  </div>
+</footer>

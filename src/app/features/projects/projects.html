@@ -42,7 +42,11 @@
             </div>
 
             <div class="card-links">
-              <a [href]="project.liveUrl" target="_blank" rel="noopener" class="btn btn-primary">معاينة</a>
+              @if (project.liveUrl.startsWith('/')) {
+                <a [routerLink]="project.liveUrl" class="btn btn-primary">معاينة</a>
+              } @else {
+                <a [href]="project.liveUrl" target="_blank" rel="noopener" class="btn btn-primary">معاينة</a>
+              }
               <a [href]="project.githubUrl" target="_blank" rel="noopener" class="btn btn-outline">الكود (GitHub)</a>
             </div>
           </div>

@@ -1,0 +1,312 @@
+<div class="demo-shell">
+  <header class="demo-topbar">
+    <div class="demo-top-group">
+      <a routerLink="/" class="demo-back-btn">← العودة للبورتفوليو</a>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <strong>Analytics Pro</strong>
+          <small>لوحة تحكم تحليلات ذكية</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-top-group">
+      <button
+        type="button"
+        class="live-pill"
+        [class.active]="liveMode()"
+        (click)="toggleLive()">
+        <span class="pulse"></span>
+        {{ liveMode() ? 'مباشر الآن' : 'متوقف مؤقتاً' }}
+      </button>
+
+      <div class="tf-group" role="group" aria-label="الفترة الزمنية">
+        <button type="button" [class.active]="timeframe() === '7d'" (click)="setTimeframe('7d')">7 أيام</button>
+        <button type="button" [class.active]="timeframe() === '30d'" (click)="setTimeframe('30d')">30 يوم</button>
+        <button type="button" [class.active]="timeframe() === '1y'" (click)="setTimeframe('1y')">سنة</button>
+      </div>
+
+      <button type="button" class="demo-icon-btn" (click)="theme.toggleTheme()" aria-label="تبديل السمة">
+        {{ theme.isDark() ? '☀️' : '🌙' }}
+      </button>
+
+      <a [href]="githubUrl" target="_blank" rel="noopener" class="demo-github-btn">
+        الكود على GitHub
+      </a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <button type="button" [class.active]="activeTab() === 'overview'" (click)="setTab('overview')">
+        <span>📊</span> نظرة عامة
+      </button>
+      <button type="button" [class.active]="activeTab() === 'analytics'" (click)="setTab('analytics')">
+        <span>📈</span> الرسوم البيانية
+      </button>
+      <button type="button" [class.active]="activeTab() === 'ai'" (click)="setTab('ai')">
+        <span>✨</span> رؤى الذكاء الاصطناعي
+      </button>
+      <button type="button" [class.active]="activeTab() === 'users'" (click)="setTab('users')">
+        <span>🛡️</span> إدارة الصلاحيات
+      </button>
+    </aside>
+
+    <main class="dashboard-main">
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">إجمالي المستخدمين</span>
+          <div class="kpi-value-row">
+            <strong>{{ currentData().users }}</strong>
+            <span class="delta up">{{ currentData().usersDelta }}</span>
+          </div>
+        </article>
+
+        <article class="kpi-card highlight">
+          <span class="kpi-label">الإيرادات المحققة</span>
+          <div class="kpi-value-row">
+            <strong>{{ formattedRevenue() }}</strong>
+            <span class="delta up">{{ currentData().revenueDelta }}</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <span class="kpi-label">الجلسات النشطة</span>
+          <div class="kpi-value-row">
+            <strong>{{ currentData().sessions }}</strong>
+            <span class="delta up">{{ currentData().sessionsDelta }}</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <span class="kpi-label">معدل التحويل</span>
+          <div class="kpi-value-row">
+            <strong>{{ currentData().conversion }}</strong>
+            <span class="delta up">{{ currentData().conversionDelta }}</span>
+          </div>
+        </article>
+      </section>
+
+      @if (activeTab() === 'overview' || activeTab() === 'analytics') {
+        <section class="charts-layout">
+          <!-- Main Dual Area Chart -->
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <h2>أداء الإيرادات والزيارات</h2>
+                <small>مرّر أو اضغط على أي نقطة لمعاينة القيمة التفصيلية</small>
+              </div>
+              <div class="legend-toggles">
+                <button
+                  type="button"
+                  class="legend-btn"
+                  [class.off]="!showRevenue()"
+                  (click)="showRevenue.set(!showRevenue())">
+                  <i class="dot indigo"></i> الإيرادات
+                </button>
+                <button
+                  type="button"
+                  class="legend-btn"
+                  [class.off]="!showTraffic()"
+                  (click)="showTraffic.set(!showTraffic())">
+                  <i class="dot cyan"></i> الزيارات
+                </button>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 620 220" preserveAspectRatio="none" class="area-svg">
+                <defs>
+                  <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="trafGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+
+                <line x1="24" y1="50" x2="596" y2="50" class="grid-line" />
+                <line x1="24" y1="105" x2="596" y2="105" class="grid-line" />
+                <line x1="24" y1="160" x2="596" y2="160" class="grid-line" />
+
+                @if (showRevenue()) {
+                  <polygon [attr.points]="chartGeometry().revArea" fill="url(#revGrad)" />
+                  <polyline [attr.points]="chartGeometry().revLine" fill="none" stroke="#6366f1" stroke-width="3" />
+                }
+
+                @if (showTraffic()) {
+                  <polygon [attr.points]="chartGeometry().trafArea" fill="url(#trafGrad)" />
+                  <polyline [attr.points]="chartGeometry().trafLine" fill="none" stroke="#06b6d4" stroke-width="3" />
+                }
+
+                @for (pt of chartGeometry().coords; track pt.label; let idx = $index) {
+                  @if (showRevenue()) {
+                    <circle
+                      [attr.cx]="pt.x"
+                      [attr.cy]="pt.revY"
+                      [attr.r]="hoveredIndex() === idx ? 6 : 4"
+                      fill="#6366f1"
+                      stroke="#fff"
+                      stroke-width="2"
+                      class="pt-dot"
+                      (mouseenter)="hoveredIndex.set(idx)"
+                      (click)="hoveredIndex.set(idx)" />
+                  }
+                  @if (showTraffic()) {
+                    <circle
+                      [attr.cx]="pt.x"
+                      [attr.cy]="pt.trafY"
+                      [attr.r]="hoveredIndex() === idx ? 6 : 4"
+                      fill="#06b6d4"
+                      stroke="#fff"
+                      stroke-width="2"
+                      class="pt-dot"
+                      (mouseenter)="hoveredIndex.set(idx)"
+                      (click)="hoveredIndex.set(idx)" />
+                  }
+                }
+              </svg>
+
+              <div class="x-labels">
+                @for (pt of currentData().points; track pt.label; let idx = $index) {
+                  <button
+                    type="button"
+                    [class.active]="hoveredIndex() === idx"
+                    (click)="hoveredIndex.set(idx)">
+                    {{ pt.label }}
+                  </button>
+                }
+              </div>
+
+              @if (hoveredIndex() !== null) {
+                @let selected = currentData().points[hoveredIndex()!];
+                <div class="tooltip-bar">
+                  <span>الفترة: <strong>{{ selected.label }}</strong></span>
+                  <span>مؤشر الإيرادات: <strong>{{ selected.revenue }}K$</strong></span>
+                  <span>مؤشر الزيارات: <strong>{{ selected.traffic }}K زيارة</strong></span>
+                </div>
+              }
+            </div>
+          </article>
+
+          <!-- Side Widgets: Donut + Live Bars -->
+          <div class="side-widgets">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>مصادر الزيارات</h2>
+              </div>
+              <div class="donut-box">
+                <div class="donut" [style.background]="donutGradient()">
+                  <div class="donut-hole">
+                    <strong>100%</strong>
+                    <small>إجمالي</small>
+                  </div>
+                </div>
+                <ul class="source-list">
+                  @for (src of currentData().sources; track src.name) {
+                    <li>
+                      <span class="src-name"><i [style.background]="src.color"></i>{{ src.name }}</span>
+                      <strong>{{ src.pct }}%</strong>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>النشاط اللحظي</h2>
+                <small>{{ liveMode() ? 'يتحدث تلقائياً' : 'متوقف' }}</small>
+              </div>
+              <div class="bars-row">
+                @for (bar of activityBars(); track $index) {
+                  <div class="bar-col">
+                    <div class="bar-fill" [style.height.%]="bar"></div>
+                  </div>
+                }
+              </div>
+            </article>
+          </div>
+        </section>
+      }
+
+      @if (activeTab() === 'overview' || activeTab() === 'ai') {
+        <section class="panel ai-panel">
+          <div class="panel-head">
+            <div>
+              <h2>رؤى الذكاء الاصطناعي</h2>
+              <small>تحليل تلقائي للأنماط واقتراحات تحسين الأداء</small>
+            </div>
+            <button type="button" class="action-btn" (click)="cycleInsights()">
+              توليد تحليل جديد ↻
+            </button>
+          </div>
+
+          <div class="insights-grid">
+            @for (item of currentInsights(); track item.title) {
+              <article class="insight-card" [attr.data-tone]="item.tone">
+                <span class="badge">{{ item.tag }}</span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.detail }}</p>
+              </article>
+            }
+          </div>
+        </section>
+      }
+
+      @if (activeTab() === 'users') {
+        <section class="panel users-panel">
+          <div class="panel-head">
+            <div>
+              <h2>إدارة الصلاحيات والمستخدمين</h2>
+              <small>تحكم مباشر في أدوار الفريق وحالة التفعيل</small>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>العضو</th>
+                  <th>البريد الإلكتروني</th>
+                  <th>الصلاحية</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (user of users(); track user.id) {
+                  <tr>
+                    <td><strong>{{ user.name }}</strong></td>
+                    <td class="muted">{{ user.email }}</td>
+                    <td>
+                      <select
+                        [value]="user.role"
+                        (change)="updateUserRole(user.id, $any($event.target).value)">
+                        <option value="مدير النظام">مدير النظام</option>
+                        <option value="محلل بيانات">محلل بيانات</option>
+                        <option value="مراقب">مراقب</option>
+                      </select>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="status-toggle"
+                        [class.on]="user.active"
+                        (click)="toggleUserActive(user.id)">
+                        {{ user.active ? 'نشط' : 'معلّق' }}
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+    </main>
+  </div>
+</div>

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PortfolioDataService } from '../../core/services/portfolio-data.service';
 import { Tilt3dDirective } from '../../shared/directives/tilt-3d.directive';
 import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
@@ -6,7 +7,7 @@ import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.dir
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [Tilt3dDirective, ScrollRevealDirective],
+  imports: [RouterLink, Tilt3dDirective, ScrollRevealDirective],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

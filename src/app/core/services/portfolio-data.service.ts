@@ -85,20 +85,20 @@ export class PortfolioDataService {
       title: 'لوحة تحكم تحليلات ذكية',
       category: 'لوحات تحكم',
       description: 'نظام مراقبة بيانات لحظي برسوم بيانية تفاعلية وإدارة صلاحيات متقدمة.',
-      imageUrl: '',                                
+      imageUrl: 'images/project-2.jpg',
       tags: ['Angular', 'TypeScript', 'SCSS', 'Charts'],
-      liveUrl: 'https://example.com',
-      githubUrl: 'https://github.com/username/repo'
+      liveUrl: '/demos/smart-analytics',
+      githubUrl: 'https://github.com/moathragab/Portfolio-project/tree/main/src/app/demos/smart-analytics'
     },
     {
       id: 'p3',
       title: 'متجر إلكتروني عصري',
       category: 'تطبيقات ويب',
       description: 'تجربة تسوق سريعة مع سلة مشتريات فورية وتصفية ذكية وبوابات دفع.',
-      imageUrl: '',                               
+      imageUrl: 'images/project-3.jpg',
       tags: ['Angular Signals', 'RxJS', 'Tailwind/SCSS'],
-      liveUrl: 'https://example.com',
-      githubUrl: 'https://github.com/username/repo'
+      liveUrl: '/demos/modern-ecommerce',
+      githubUrl: 'https://github.com/moathragab/Portfolio-project/tree/main/src/app/demos/modern-ecommerce'
     }
   ]);
 

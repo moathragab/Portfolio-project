@@ -1,0 +1,231 @@
+<div class="demo-shell">
+  <header class="demo-topbar">
+    <div class="demo-top-group">
+      <a routerLink="/" class="demo-back-btn">← العودة للبورتفوليو</a>
+      <span class="store-logo">AXON<span>.STORE</span></span>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        type="search"
+        [value]="searchQuery()"
+        (input)="searchQuery.set($any($event.target).value)"
+        placeholder="ابحث عن سماعات، ساعات، كاميرات..." />
+    </div>
+
+    <div class="demo-top-group">
+      <button type="button" class="demo-icon-btn" (click)="theme.toggleTheme()" aria-label="تبديل السمة">
+        {{ theme.isDark() ? '☀️' : '🌙' }}
+      </button>
+
+      <button type="button" class="cart-trigger" (click)="cartOpen.set(true)">
+        <span>🛒 السلة</span>
+        <span class="count-badge">{{ totalItems() }}</span>
+      </button>
+
+      <a [href]="githubUrl" target="_blank" rel="noopener" class="demo-github-btn">
+        الكود على GitHub
+      </a>
+    </div>
+  </header>
+
+  <main class="store-container">
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <span class="pill">إصدار 2026 الحصري</span>
+        <h1>تجربة صوتية فائقة مع {{ featuredProduct.name }}</h1>
+        <p>{{ featuredProduct.description }} شحن مجاني للطلبات فوق $300 — جرّب كود الخصم <code>DEV10</code>.</p>
+        <div class="hero-actions">
+          <button type="button" class="demo-primary-btn" (click)="addToCart(featuredProduct); cartOpen.set(true)">
+            أضف للسلة — ${{ featuredProduct.price }}
+          </button>
+          <span class="old-price">${{ featuredProduct.oldPrice }}</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="glow-orb"></div>
+        <span class="big-emoji">🎧</span>
+      </div>
+    </section>
+
+    <div class="catalog-layout">
+      <!-- Smart Filter Sidebar -->
+      <aside class="filters-panel">
+        <div class="filters-head">
+          <h2>تصفية ذكية</h2>
+          <button type="button" class="reset-link" (click)="resetFilters()">إعادة ضبط</button>
+        </div>
+
+        <div class="filter-block">
+          <h3>الفئة</h3>
+          <div class="cat-list">
+            @for (cat of categories; track cat) {
+              <button
+                type="button"
+                [class.active]="selectedCategory() === cat"
+                (click)="selectedCategory.set(cat)">
+                {{ cat }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="range-head">
+            <h3>الحد الأقصى للسعر</h3>
+            <strong>${{ maxPrice() }}</strong>
+          </div>
+          <input
+            type="range"
+            min="80"
+            max="550"
+            step="10"
+            [value]="maxPrice()"
+            (input)="maxPrice.set(+$any($event.target).value)" />
+        </div>
+
+        <div class="filter-block">
+          <h3>التقييم</h3>
+          <div class="rating-btns">
+            <button type="button" [class.active]="minRating() === 0" (click)="minRating.set(0)">الكل</button>
+            <button type="button" [class.active]="minRating() === 4.5" (click)="minRating.set(4.5)">★ 4.5 فأعلى</button>
+            <button type="button" [class.active]="minRating() === 4.8" (click)="minRating.set(4.8)">★ 4.8 فأعلى</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Products Grid -->
+      <section class="products-area">
+        <div class="results-bar">
+          <span>عرض <strong>{{ filteredProducts().length }}</strong> منتج</span>
+        </div>
+
+        @if (filteredProducts().length === 0) {
+          <div class="empty-state">
+            <p>لا توجد منتجات مطابقة لخيارات البحث الحالية.</p>
+            <button type="button" class="demo-primary-btn" (click)="resetFilters()">عرض جميع المنتجات</button>
+          </div>
+        } @else {
+          <div class="products-grid">
+            @for (product of filteredProducts(); track product.id) {
+              <article class="product-card">
+                <div class="product-visual">
+                  <span class="emoji">{{ product.icon }}</span>
+                  @if (product.badge) {
+                    <span class="prod-badge">{{ product.badge }}</span>
+                  }
+                </div>
+
+                <div class="product-body">
+                  <div class="meta-row">
+                    <span class="cat-tag">{{ product.category }}</span>
+                    <span class="rating">★ {{ product.rating }}</span>
+                  </div>
+
+                  <h3>{{ product.name }}</h3>
+                  <p>{{ product.description }}</p>
+
+                  <div class="price-action">
+                    <div class="prices">
+                      <strong>${{ product.price }}</strong>
+                      @if (product.oldPrice) {
+                        <del>${{ product.oldPrice }}</del>
+                      }
+                    </div>
+
+                    <button type="button" class="add-btn" (click)="addToCart(product)">
+                      @if (getProductQty(product.id) > 0) {
+                        في السلة ({{ getProductQty(product.id) }}) +
+                      } @else {
+                        أضف للسلة
+                      }
+                    </button>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    </div>
+  </main>
+
+  <!-- Slide-over Cart Drawer -->
+  @if (cartOpen()) {
+    <div class="drawer-backdrop" (click)="cartOpen.set(false)"></div>
+    <aside class="cart-drawer" aria-label="سلة المشتريات">
+      <div class="drawer-head">
+        <h2>سلة المشتريات ({{ totalItems() }})</h2>
+        <button type="button" class="close-btn" (click)="cartOpen.set(false)" aria-label="إغلاق">✕</button>
+      </div>
+
+      @if (orderConfirmed()) {
+        <div class="order-success">
+          <span class="check">✓</span>
+          <h3>تم تأكيد طلبك بنجاح!</h3>
+          <p>هذه معاينة تفاعلية لمحاكاة بوابة الدفع وإدارة السلة في Angular Signals.</p>
+          <button type="button" class="demo-primary-btn" (click)="orderConfirmed.set(false); cartOpen.set(false)">
+            مواصلة التسوق
+          </button>
+        </div>
+      } @else if (cart().length === 0) {
+        <div class="empty-cart">
+          <p>سلة المشتريات فارغة حالياً.</p>
+        </div>
+      } @else {
+        <div class="cart-items">
+          @for (item of cart(); track item.product.id) {
+            <div class="cart-item">
+              <span class="item-icon">{{ item.product.icon }}</span>
+              <div class="item-info">
+                <strong>{{ item.product.name }}</strong>
+                <small>${{ item.product.price }} للقطعة</small>
+                <div class="qty-controls">
+                  <button type="button" (click)="updateQuantity(item.product.id, -1)">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" (click)="updateQuantity(item.product.id, 1)">+</button>
+                  <button type="button" class="remove-btn" (click)="removeItem(item.product.id)">حذف</button>
+                </div>
+              </div>
+              <strong class="line-total">${{ item.product.price * item.quantity }}</strong>
+            </div>
+          }
+        </div>
+
+        <div class="drawer-footer">
+          <div class="promo-row">
+            <input
+              type="text"
+              [value]="promoInput()"
+              (input)="promoInput.set($any($event.target).value)"
+              placeholder="كود الخصم (جرّب DEV10)" />
+            <button type="button" (click)="applyPromo()">تطبيق</button>
+          </div>
+          @if (promoApplied()) {
+            <small class="promo-ok">تم تطبيق خصم 10% بنجاح ✓</small>
+          }
+
+          <div class="summary-lines">
+            <div><span>المجموع الفرعي</span><strong>${{ subtotal() }}</strong></div>
+            @if (discount() > 0) {
+              <div class="disc"><span>الخصم</span><strong>-${{ discount() }}</strong></div>
+            }
+            <div><span>الشحن</span><strong>{{ shipping() === 0 ? 'مجاني' : '$' + shipping() }}</strong></div>
+            <div class="grand-total"><span>الإجمالي</span><strong>${{ total() }}</strong></div>
+          </div>
+
+          <div class="pay-methods">
+            <button type="button" [class.active]="paymentMethod() === 'card'" (click)="paymentMethod.set('card')">💳 بطاقة</button>
+            <button type="button" [class.active]="paymentMethod() === 'apple'" (click)="paymentMethod.set('apple')"> Pay</button>
+            <button type="button" [class.active]="paymentMethod() === 'paypal'" (click)="paymentMethod.set('paypal')">PayPal</button>
+          </div>
+
+          <button type="button" class="demo-primary-btn full" (click)="checkout()">
+            إتمام الدفع (${{ total() }})
+          </button>
+        </div>
+      }
+    </aside>
+  }
+</div>

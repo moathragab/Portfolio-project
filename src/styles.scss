@@ -137,3 +137,71 @@ body {
     transform: translateY(0);
   }
 }
+
+/* أنماط مشتركة لصفحات معاينة المشاريع */
+.demo-shell {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.demo-top-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.demo-back-btn,
+.demo-github-btn,
+.demo-icon-btn {
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  font: 700 0.84rem inherit;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.demo-icon-btn {
+  padding: 0.45rem 0.65rem;
+}
+
+.demo-github-btn,
+.demo-primary-btn {
+  border: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-primary-btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+
+  &.full {
+    width: 100%;
+    padding: 0.8rem;
+  }
+}
