@@ -22,15 +22,15 @@ export class PortfolioDataService {
     bio: 'أبني تطبيقات ويب حديثة عالية الأداء تجمع بين جمال التصميم، سلاسة الحركة، وهندسة الكود النظيف.',
     avatarUrl: '/photo_2026-12-06_10-12-57.jpg',                                 
     cvUrl: '#',                                    
-    location: 'القاهرة، مصر',
+    location: 'المنصورة، مصر',
     email: 'moathragab1234@gmail.com',               
     availabilityText: 'متاح للعمل الحر والمشاريع الجديدة'
   });
 
   readonly stats = signal<StatItem[]>([
-    { value: '+3', label: 'سنوات خبرة' },
-    { value: '+25', label: 'مشروع مكتمل' },
-    { value: '+15', label: 'عميل سعيد' }
+    { value: '+2', label: 'سنوات خبرة' },
+    { value: '+4', label: 'مشروع مكتمل' },
+    { value: '+6', label: 'عميل سعيد' }
   ]);
 
   readonly skillGroups = signal<SkillGroup[]>([
@@ -103,7 +103,7 @@ export class PortfolioDataService {
   ]);
 
   readonly socialLinks = signal<SocialLink[]>([
-    { name: 'GitHub', url: 'https://github.com/username', handle: '@username' },
+    { name: 'GitHub', url: 'https://github.com/moathragab', handle: '@moathragab' },
     { name: 'LinkedIn', url: 'https://linkedin.com/in/username', handle: '/in/username' },
     { name: 'X / Twitter', url: 'https://x.com/username', handle: '@username' },
     { name: 'WhatsApp', url: 'https://wa.me/201000000000', handle: 'تواصل مباشر' }
